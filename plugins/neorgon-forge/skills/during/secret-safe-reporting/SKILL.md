@@ -102,6 +102,11 @@ pre-push, it was a squash. Post-push it would have been a rotation.
 If the sweep fires on history that was already pushed, the value is burned: **rotate it**,
 then clean history. Cleaning without rotating is theatre.
 
+Exit 0 is clean, 1 is hits to inspect, and **2 is no verdict**: git could not list or read
+what it was asked to search, and stderr names the repo and git's error. Treat 2 as not swept,
+never as clean. The observed cause was a sync-conflict copy, `.git/refs/heads/main 2`, that
+made `git rev-list --all` fail in four repos the sweep had been calling clean.
+
 ## The same rule, other vocabularies
 
 The architecture generalizes past secrets; only the shape vocabulary changes.

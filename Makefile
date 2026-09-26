@@ -1,4 +1,4 @@
-.PHONY: reach check-install test-brief test-collect help install refresh validate new status uninstall
+.PHONY: reach check-install test-brief test-collect test-sweep help install refresh validate new status uninstall
 
 SKILLS := plugins/neorgon-forge/skills
 DEST   := $(HOME)/.claude/skills
@@ -26,7 +26,7 @@ endif
 refresh:
 	@bash bin/refresh.sh
 
-validate: test-brief test-collect
+validate: test-brief test-collect test-sweep
 ifdef SKILL
 	@bash bin/validate.sh "$(SKILL)"
 else
@@ -74,3 +74,6 @@ test-collect:  ## exercise closeout/collect.sh: the run it reads, the repos it n
 
 test-brief:  ## exercise brief.sh: multi-run isolation, TSV integrity, the index
 	@bash bin/test-brief.sh
+
+test-sweep:  ## exercise secret-safe-reporting/sweep.sh: never "clean" about history it could not read
+	@bash bin/test-sweep.sh
