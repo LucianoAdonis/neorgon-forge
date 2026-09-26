@@ -1,6 +1,5 @@
 # neorgon-forge
 
-[![skills.sh](https://skills.sh/b/LucianoAdonis/neorgon-forge)](https://skills.sh/LucianoAdonis/neorgon-forge)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Skills for finding your way into hard work, taking it on, then explaining it, then keeping the
