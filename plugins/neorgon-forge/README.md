@@ -74,27 +74,91 @@ each skill lives in. The plugin ships exactly what that array lists.
 
 The plugin is skills only: `SKILL.md` instructions, reference files, and bash, Python and Node
 scripts that run on your machine when a skill tells Claude to run them. It has no hooks, no MCP
-servers and no telemetry. The scripts read the repo you are working in, and the ones that write
-do so under `.forge/`, `docs/atlas/`, `post/` or `images/` in that repo, with two exceptions
-argued in the repo's `docs/authoring.md`.
+servers and no telemetry. Anything else a skill asks for, such as reading a spec page or
+installing a tool, Claude does with its own tools, under your Claude Code permission settings.
 
-One script runs commands it did not write: `groundwork`'s `docrun.sh --run` executes the bash
-blocks of a tutorial you point it at, with your shell's privileges, in a scratch directory.
-Without `--run` it only lists them.
+### Where the scripts write
 
-A few scripts reach the network, and only when their skill runs:
+The scripts read the repo you are working in. When they write, their defaults are four places in
+that repo: `.forge/` for working state, `docs/atlas/`, `post/` and `images/`, the rule argued in
+the repo's `docs/authoring.md`. Temporary files go under your temp directory and are cleaned up,
+except the two directories named below. The exceptions:
 
-- `mascot-forge`: `generate.py` sends your prompt and reference images to Google's Gemini API,
-  and `prep-frames.py` sends frames to remove.bg, each with an API key you supply in the
-  environment or a local `.env`.
+- A script that takes an output path writes where you point it: `brandmark`'s `vendor.sh
+  <outdir>`, `mascot-forge`'s `generate.py --out`, `quiz-set`'s `build-set.mjs --out`,
+  `runcible-book`'s `scaffold-book.mjs --out <books-dir>` (with `--index`, also that
+  directory's `index.json`), `atlas`'s `scan.py`, `diagram.py` and `render.sh` when given a
+  path of your own, and the `task`, `wayfind` and `untangle` scripts, which write to the
+  directory `FORGE_BRIEF_DIR` names instead of `.forge/` when it is set.
+- `rappel-deck`: `build-deck.mjs` with no `--out` writes `<id>.json` in the working directory.
+- `mascot-forge`: `prep-frames.py` keeps full-resolution masters in `scripts/mascot/masters/`.
+- `wizard`: the skill copies `template.sh` into the repo as `scripts/setup-<thing>.sh`, and that
+  script writes the values you enter into `.env`.
+- `atlas`: `build.py --scaffold` creates `mkdocs.yml` and `docs/index.md` when they are missing
+  and appends `site/` to `.gitignore`.
+- `groundwork` and `antenne`: `docrun.sh --run` works in a new directory under your temp
+  directory, or in `--workdir`, and `submit.sh scratch` makes one for drafts outside every repo.
+  Both are left there to inspect.
+- `penname`: `feedback-add.sh` appends a rule to a persona's ledger inside the skill's own
+  folder, `feedback/<persona>.md`, not in your repo. Under a plugin install that is the
+  installed copy.
+
+### Code the scripts run that this plugin did not write
+
+- `groundwork`: `docrun.sh --run` executes the bash blocks of a tutorial you point it at, with
+  your shell's privileges. Without `--run` it only lists them.
+- `callsign`, `quiz-set`, `rappel-deck` and `runcible-book`: `callsign.mjs`, `validate-set.mjs`,
+  `validate-deck.mjs` and `validate-book.mjs` import and run `tools/callsign.mjs` or the
+  matching `tools/validate-*.mjs` from a local checkout of the site (`callsign-site`,
+  `quiz-site`, `rappel-site`, `runcible-site`). They use the first checkout found: at `--site`;
+  else in the folders above the file being checked; else in the working directory or its
+  `projects/<site>` or `<site>` folder. `callsign.mjs`, which checks no file, searches the
+  working directory and every folder above it, each with those two subfolders. With none found
+  they stop without running anything.
+- `pathfinder`: `validate-canvas.sh` runs, with Node, the first `validate.mjs` it finds in the
+  working directory, in `projects/pathfinder-site/` or in
+  `~/dev/Personal/projects/pathfinder-site/`. When there is none it downloads the published one
+  and runs that.
+- `atlas`: `render.sh` runs `@mermaid-js/mermaid-cli@11.12.0` through `npx -y`, which installs
+  that pinned version from npm on first use.
+- `writeup`: `rasterize.mjs` loads the `sharp` image library from the working directory's
+  `node_modules`, or from the directory `SHARP_FROM` names. It never installs it.
+- `antenne`: `submit.sh` hands a story to the Antenne checkout's own client,
+  `projects/antenne-site/scripts/submit-drafts.py`, and only through `scripts/antenne_trust.py`
+  in the monorepo you are working in, which first checks the client against the hashes its
+  owner pinned after reading it. It stops when either is missing.
+- `docket`, `closeout` and `antenne`: `collect.sh` runs that client with `--status`, through the
+  same check, when a submit key exists. The `docket` and `closeout` collectors also run the
+  Neorgon monorepo's own tools when they find them in the working directory:
+  `neorgon-harness/bin/sweep.py run --dry-run` (and `run.py list` for `docket`), and
+  `scripts/fleet.sh` when you pass `--fleet`. Outside that monorepo they skip those sections.
+
+The plugin does not constrain what that code does, network access included.
+
+### What reaches the network
+
+These scripts make requests of their own, and only when their skill runs them:
+
+- `mascot-forge`: `generate.py` sends your prompt and any reference images to Google's Gemini API
+  (`generativelanguage.googleapis.com`) with `GEMINI_API_KEY` (or `SEKILIST_GEMINI_API_KEY`), and
+  `prep-frames.py --remove-bg` sends each frame to remove.bg (`api.remove.bg`) with
+  `REMOVE_BG_API_KEY`, caching the answers under `.forge/cache/removebg/`. Each key is read from
+  the environment or the nearest `.env`, and never printed.
+- `wizard`: the setup script it generates opens the dashboard URLs it names in your browser, and
+  its `set_secret` and `set_var` helpers send the values you type to GitHub with `gh secret set`
+  and `gh variable set`, as secrets or variables on the repo `gh` resolves from the working
+  directory, using `gh`'s own login.
 - `brandmark`: `vendor.sh` downloads SVG icons from `cdn.simpleicons.org`.
-- `atlas`: `render.sh` runs `npx -y @mermaid-js/mermaid-cli@11.12.0` to render diagrams.
-- `pathfinder`: `validate-canvas.sh` downloads the validator from `pathfinder.neorgon.com` when
-  no local Pathfinder checkout is found, then runs it with Node.
+- `atlas`: `render.sh` fetches mermaid-cli and its dependencies from the npm registry through
+  `npx`.
+- `pathfinder`: `validate-canvas.sh` downloads `validate.mjs` from `pathfinder.neorgon.com` when
+  no local copy is found.
 - `penname`: `shipcheck.sh` requests every link in a draft to check it still answers; pass
   `--no-network` to skip that.
-- `antenne`: `submit.sh` submits a story only through the Antenne checkout's own client, and
-  stops when there is no checkout.
+- `antenne`, `docket` and `closeout`: `submit.sh send` posts stories to the Antenne desk
+  (`submit.sh check` sends nothing), and the three collectors ask the desk for its queue counts
+  and ages. All of it goes through the Antenne checkout's client, signed with a submit key from
+  `ANTENNE_KEY` or `~/.config/antenne/submit-key`. With no key, the collectors skip the request.
 
 ## Install
 

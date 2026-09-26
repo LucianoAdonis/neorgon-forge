@@ -110,6 +110,22 @@ and Policy
 (https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy).
 This plugin ships instructions and scripts, no telemetry and no bundled
 third-party software. The security scan looks for behaviour a plugin does not
-disclose, so the plugin README's "What it runs and what it sends" section names
-the one script that runs commands it did not write and every script that
-reaches the network.
+disclose, and the checklist asks the README to describe everything the plugin
+runs, sends or fetches. The plugin README's "What it runs and what it sends"
+section does that in three lists: where the scripts write, the code they run
+that the plugin did not write (a tutorial's blocks, the validators and command
+line of site checkouts, the Antenne client, mermaid-cli through `npx`), and
+every script that makes a request, `wizard`'s `gh secret set` included. It was
+checked against every script under `plugins/neorgon-forge/skills/` on
+2026-09-26, and nothing checks it automatically: a script that gains a request,
+a write target or a call into someone else's code needs its line there in the
+same commit.
+
+The checklist says a complete README does not make a behaviour allowed, and it
+holds some behaviour for a reviewer. Two things here match its descriptions, so
+expect a hold rather than a clean pass (not yet confirmed in the portal):
+`atlas`'s `render.sh` runs a package through `npx`, pinned to an exact version,
+which the checklist always holds; and `mascot-forge` reads `GEMINI_API_KEY` and
+`REMOVE_BG_API_KEY` from the environment or `.env` and sends them to Google and
+remove.bg, where the checklist asks for such values through `userConfig` and
+holds a credential read from the user's machine.
