@@ -34,7 +34,11 @@ Adding one is five things, and `bin/validate.sh` fails on all five:
    ships exactly what that array lists; a skill missing from it is installed by nobody. The
    same skill gets a row under its bucket in `plugins/neorgon-forge/README.md`, which is the
    listing a plugin directory shows and the only README a plugin install carries;
-   `bin/coverage.py` fails when that table and the array disagree.
+   `bin/coverage.py` fails when that table and the array disagree. A skill whose script makes
+   a request, runs code the forge did not write, or writes outside the roots in
+   `docs/authoring.md` also gets its line in that README's "What it runs and what it sends",
+   which a directory's security scan reads. Nothing checks that line, so write it in the same
+   commit as the script.
 4. A docs page at `docs/skills/<name>.md`, following `.agents/writing-docs.md`.
 5. A line in **`before/forge`**, the router, a row in the README's bucket table, and a lane in
    the README's combos diagram. These decide whether the skill is ever reached for. A router

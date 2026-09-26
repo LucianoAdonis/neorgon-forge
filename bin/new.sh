@@ -151,11 +151,14 @@ Next:
      row in the README's $BUCKET table. make validate fails on all three.
   5. Register it in plugins/neorgon-forge/.claude-plugin/plugin.json's skills array,
      and add a row under its bucket in plugins/neorgon-forge/README.md, the listing
-     a plugin directory shows. make validate fails until the two agree.
+     a plugin directory shows. make validate fails until the two agree. If a
+     script of the skill makes a request, runs code the forge did not write, or
+     writes outside .forge/, docs/atlas/, post/ and images/, say so in that
+     README's "What it runs and what it sends". Nothing checks that section.
   6. Add a row to the forge router's overlap table naming the nearest skill this
-     could be confused with. Nothing checks this one, and 7 of 23 skills have no
-     row, which is what makes a 23-skill set feel like a pile.
-  6. bash bin/validate.sh $NAME
-  7. bash bin/install.sh
-  8. Restart Claude Code, then try: /$NAME
+     could be confused with. Nothing checks this one either, and a skill with no
+     row is what makes a large set feel like a pile.
+  7. bash bin/validate.sh $NAME
+  8. bash bin/install.sh
+  9. Restart Claude Code, then try: /$NAME
 EOF
