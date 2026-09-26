@@ -31,7 +31,10 @@ Adding one is five things, and `bin/validate.sh` fails on all five:
 1. `SKILL.md`, with frontmatter whose `name` matches the directory.
 2. `agents/openai.yaml` beside it, so the skill has an identity outside Claude Code.
 3. An entry in `plugins/neorgon-forge/.claude-plugin/plugin.json`'s `skills` array. The plugin
-   ships exactly what that array lists; a skill missing from it is installed by nobody.
+   ships exactly what that array lists; a skill missing from it is installed by nobody. The
+   same skill gets a row under its bucket in `plugins/neorgon-forge/README.md`, which is the
+   listing a plugin directory shows and the only README a plugin install carries;
+   `bin/coverage.py` fails when that table and the array disagree.
 4. A docs page at `docs/skills/<name>.md`, following `.agents/writing-docs.md`.
 5. A line in **`before/forge`**, the router, a row in the README's bucket table, and a lane in
    the README's combos diagram. These decide whether the skill is ever reached for. A router

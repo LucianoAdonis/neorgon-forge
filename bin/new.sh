@@ -149,7 +149,9 @@ Next:
      plus policy.allow_implicit_invocation: false if it is user-invoked).
   4. Add a docs page at docs/skills/$NAME.md, a line in the forge router, and a
      row in the README's $BUCKET table. make validate fails on all three.
-  5. Register it in plugins/neorgon-forge/.claude-plugin/plugin.json's skills array.
+  5. Register it in plugins/neorgon-forge/.claude-plugin/plugin.json's skills array,
+     and add a row under its bucket in plugins/neorgon-forge/README.md, the listing
+     a plugin directory shows. make validate fails until the two agree.
   6. Add a row to the forge router's overlap table naming the nearest skill this
      could be confused with. Nothing checks this one, and 7 of 23 skills have no
      row, which is what makes a 23-skill set feel like a pile.

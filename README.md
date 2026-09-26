@@ -668,6 +668,9 @@ week, the router picked up three of them, the README none. It fails on:
   The last one is separate on purpose: a bucket-table row satisfies the second check while
   leaving the new skill off the picture everyone actually reads.
 - A **docs page with no skill**, left behind by a rename.
+- A **plugin README** (`plugins/neorgon-forge/README.md`) whose skill tables do not list exactly
+  what `plugin.json` ships, each under its bucket. It is the listing a plugin directory shows,
+  and the only README a plugin install carries.
 - A **relative link that resolves to nothing**. This found a docs page linking to
   `impeccable.md`, a skill that lives outside this plugin and so can never have a page here.
 - A **node on the map coloured as the wrong bucket**, which is worse than an uncoloured one:

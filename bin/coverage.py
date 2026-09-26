@@ -10,6 +10,7 @@ check". This is that check.
 Reads SRC (the skills tree) and REPO (the repo root) from the environment.
 Exit 0 when the set is described, 1 when it is not.
 """
+import json
 import os
 import pathlib
 import re
@@ -185,6 +186,57 @@ if dangling:
 else:
     green("  every /command named in the router and README resolves")
 
+# 2e. The plugin folder's README is what a plugin directory shows as the
+#     listing, and it is the only README a plugin install carries: the repo
+#     README stays behind. It lists every skill in a table under its bucket, so
+#     it has to agree with plugin.json's skills array exactly. A mention check
+#     is too weak here: "forge" is found inside "neorgon-forge".
+PLUGIN_JSON = "plugins/neorgon-forge/.claude-plugin/plugin.json"
+PLUGIN_README = "plugins/neorgon-forge/README.md"
+plugin_readme = read(PLUGIN_README)
+try:
+    shipped = {
+        pathlib.PurePosixPath(p).name: pathlib.PurePosixPath(p).parent.name
+        for p in json.loads(read(PLUGIN_JSON)).get("skills", [])
+    }
+except json.JSONDecodeError:
+    shipped = None
+if not plugin_readme:
+    red(f"  {PLUGIN_README} is missing or empty")
+    red("    a plugin directory refuses a plugin folder with no README")
+    ok = False
+elif shipped is None:
+    red(f"  {PLUGIN_JSON} does not parse, so the plugin README cannot be checked against it")
+    ok = False
+else:
+    listed, twice, section = {}, set(), None
+    for line in plugin_readme.splitlines():
+        m = re.match(r"^###\s+`([a-z]+)/`", line)
+        if m:
+            section = m.group(1)
+            continue
+        m = re.match(r"^\|\s*`([a-z][a-z0-9-]*)`\s*\|", line)
+        if m:
+            if m.group(1) in listed:
+                twice.add(m.group(1))
+            listed[m.group(1)] = section
+    unlisted = sorted(set(shipped) - set(listed))
+    extra = sorted(set(listed) - set(shipped))
+    moved = sorted(n for n in set(shipped) & set(listed) if shipped[n] != listed[n])
+    if twice:
+        red(f"  {PLUGIN_README} lists more than once: {', '.join(sorted(twice))}")
+    if unlisted:
+        red(f"  {PLUGIN_README} does not list: {', '.join(unlisted)}")
+    if extra:
+        red(f"  {PLUGIN_README} lists skills plugin.json does not ship: {', '.join(extra)}")
+    for n in moved:
+        red(f"  {PLUGIN_README} files {n} under {listed[n]}/ but plugin.json ships it from {shipped[n]}/")
+    if twice or unlisted or extra or moved:
+        red("    the plugin README must list exactly plugin.json's skills, each under its bucket")
+        ok = False
+    else:
+        green(f"  plugin README lists exactly plugin.json's {len(shipped)} skills, each under its bucket")
+
 # 3. Spelled counts go stale in silence. Only four explicit shapes count as a
 #    claim about the set. A looser heuristic fired on "owes five things" and
 #    "collapses three separate ideas", and a checker that misfires on good
@@ -233,6 +285,8 @@ SOURCES = (
     # while the tree held twenty-three, found only by preparing a submission.
     ("plugins/neorgon-forge/.claude-plugin/plugin.json",
      read("plugins/neorgon-forge/.claude-plugin/plugin.json")),
+    # The plugin folder's README is the listing's description in a directory.
+    (PLUGIN_README, plugin_readme),
 )
 
 
@@ -248,7 +302,7 @@ for where, text in SOURCES:
             token = m.group("n").lower()
             if value(token) != count:
                 lineno = text.count("\n", 0, m.start()) + 1
-                context = " ".join(flat[m.start() - 24 : m.end() + 24].split())
+                context = " ".join(flat[max(0, m.start() - 24) : m.end() + 24].split())
                 claims.append((where, lineno, token, context))
 
 if claims:
