@@ -1,6 +1,6 @@
 # neorgon-forge
 
-Twenty-nine skills for finding your way into hard work, taking it on, then explaining it, then
+Thirty skills for finding your way into hard work, taking it on, then explaining it, then
 keeping the result consistent.
 
 They are arranged by **where in the work you are**, not by topic, because that is the question
@@ -38,6 +38,7 @@ each skill lives in. The plugin ships exactly what that array lists.
 | Skill | Use it when |
 |---|---|
 | `task` | A problem to solve, not an edit to make |
+| `ios-release` | An iOS listing, archive or TestFlight release needs verified completion |
 | `wizard` | A step only a human can take |
 | `handoff` | The work is moving to another session |
 | `repitch` | An answer did not land |
@@ -76,6 +77,10 @@ The plugin is skills only: `SKILL.md` instructions, reference files, and bash, P
 scripts that run on your machine when a skill tells Claude to run them. It has no hooks, no MCP
 servers and no telemetry. Anything else a skill asks for, such as reading a spec page or
 installing a tool, Claude does with its own tools, under your Claude Code permission settings.
+
+`ios-release` can use an existing project release toolkit to contact Apple, upload app
+binaries and screenshots, and change authorized draft metadata, pricing or availability.
+It does not bundle credentials or automatically submit/release an app.
 
 ### Where the scripts write
 

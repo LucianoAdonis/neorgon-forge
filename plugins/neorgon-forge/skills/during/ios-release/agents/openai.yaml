@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Release"
+  short_description: "Prepare and verify iOS and TestFlight releases"
+  default_prompt: "Use $ios-release to prepare this app’s next release and report the verified remaining launch work."

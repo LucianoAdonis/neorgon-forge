@@ -1,6 +1,6 @@
 ---
 name: forge
-description: Ask which forge skill fits the situation. A router over the twenty-nine, and the flows that connect them.
+description: Ask which forge skill fits the situation. A router over the thirty, and the flows that connect them.
 user-invocable: true
 disable-model-invocation: true
 license: MIT
@@ -8,7 +8,7 @@ license: MIT
 
 # forge: which one of these do I want
 
-Twenty-nine skills is more than anyone holds in their head, and the ones you reach for least are
+Thirty skills is more than anyone holds in their head, and the ones you reach for least are
 the ones you most need reminding of. Ask instead.
 
 They sit in four buckets by **where in the work you are**, not by topic.
@@ -52,6 +52,8 @@ the account of the work being a flattering summary of a diff. Everything else in
 optional; skipping the brief is what makes the last step bad.
 
 ## On-ramps: how work arrives
+
+- **An iOS launch or TestFlight increment** goes to **`/ios-release`**. It reconciles the binary, listing and Apple state; it does not infer public-release permission from an upload request.
 
 - **Something is broken and the cause is not obvious** goes to **`/untangle`** first, not
   `/task`. It refuses to theorise before it has evidence, and produces either a reproduction,

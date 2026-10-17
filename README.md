@@ -126,6 +126,7 @@ flowchart LR
     q19("a word list should be flashcards") --> n18_1
     n18_0 --> n20_0["/quiz-set"]
     q20("a list should be a drillable round") --> n20_0
+    q22("prepare an iOS or TestFlight release") --> n22_0["/ios-release"]
     q21("did the fleet need to hear this") --> n21_0["/task"] --> n21_1["/antenne"]
 
     classDef before fill:#8957e522,stroke:#8957e5,stroke-width:1px
@@ -133,9 +134,9 @@ flowchart LR
     classDef after fill:#2da44e22,stroke:#2da44e,stroke-width:1px
     classDef craft fill:#bf870022,stroke:#bf8700,stroke-width:1px
     classDef ask fill:#8b949e11,stroke:#8b949e,stroke-dasharray:3 3
-    class q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18,q19,q20,q21 ask
+    class q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18,q19,q20,q21,q22 ask
     class n1_0,n2_0,n3_0,n4_0,n4_1,n5_0,n6_0,n6_2 before
-    class n2_1,n3_1,n4_2,n5_1,n6_1,n7_0,n7_1,n8_0,n9_0,n11_0,n13_1,n16_0,n17_0,n21_0 during
+    class n2_1,n3_1,n4_2,n5_1,n6_1,n7_0,n7_1,n8_0,n9_0,n11_0,n13_1,n16_0,n17_0,n21_0,n22_0 during
     class n2_2,n3_2,n5_2,n8_1,n9_1,n10_0,n10_1,n11_1,n21_1 after
     class n8_2,n12_0,n12_1,n12_2,n13_0,n14_0,n15_0,n18_0,n18_1,n20_0 craft
 ```
@@ -161,6 +162,7 @@ sound like each other.
 | Skill | Use it when | Produces |
 |---|---|---|
 | **[`task`](docs/skills/task.md)** | A problem to solve, not an edit to make | Working code, plus `.forge/brief.md` |
+| **[`ios-release`](docs/skills/ios-release.md)** | An iOS launch or TestFlight increment | Verified release artifacts, Apple state and remaining work |
 | **[`wizard`](docs/skills/wizard.md)** | A step only a human can take | An interactive bash script that walks them through it |
 | **[`handoff`](docs/skills/handoff.md)** | The work is moving to another session | `.forge/handoff-<slug>.md`: state, next action, landmines |
 | **[`repitch`](docs/skills/repitch.md)** | An answer did not land | The same point, with the context you were missing |
@@ -209,7 +211,7 @@ Refresh with `/plugin update neorgon-forge`.
 **With the skills CLI**: for one skill, or for an agent other than Claude Code:
 
 ```bash
-npx skills add LucianoAdonis/neorgon-forge           # all twenty-nine
+npx skills add LucianoAdonis/neorgon-forge           # all thirty
 npx skills add LucianoAdonis/neorgon-forge -s atlas   # just one
 npx skills add LucianoAdonis/neorgon-forge -l         # list without installing
 ```
