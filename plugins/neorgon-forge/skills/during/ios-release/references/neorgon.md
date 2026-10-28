@@ -18,7 +18,13 @@ Naninani's config is an example in `projects/yomu-ios/docs/app-store/1.0.2/relea
 not a default for another app. Never reuse its bundle IDs, app IDs, private contact,
 team, policy, age answers or target territories without checking the new project.
 The reusable archive checker takes explicit expected identities and examines every
-app extension. A wrapper app may also need checks for its shared engine/data revision.
+app extension, and an embedded watch app with `--watch-bundle-id`. A wrapper app may
+also need checks for its shared engine/data revision.
+
+iPhone Duo: before archiving with the iOS 27.1 SDK or later, run
+`tooling/ios-release/duo-audit.py projects/<app>` and read
+`docs/references/iphone-duo.md` at the workspace root; each app's triage is in
+`docs/reviews/<app>/`.
 
 The toolkit can stage a first listing, upload verified screenshots, configure an
 initial free release, select an already processed build, and assign it with testing
