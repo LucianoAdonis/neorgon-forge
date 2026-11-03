@@ -176,11 +176,11 @@ As a Claude Code plugin, the whole set, updated as a unit:
 
 Refresh with `/plugin update neorgon-forge`.
 
-The repo README covers the other two routes: the skills CLI (`npx skills add
-LucianoAdonis/neorgon-forge`), for one skill or for an agent other than Claude Code, and a
-clone with `make install`, which symlinks the skills so edits are live. Pick one route per
-machine. Each one places its own copy at the same skill names, and whichever lands second
-wins without saying so.
+The [repo README](https://github.com/LucianoAdonis/neorgon-forge#readme) covers the other two
+routes, with their commands: the skills CLI, for one skill or for an agent other than Claude
+Code, and a clone with `make install`, which symlinks the skills so edits are live. Pick one
+route per machine. Each one places its own copy at the same skill names, and whichever lands
+second wins without saying so.
 
 ## License
 
