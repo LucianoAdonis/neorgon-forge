@@ -21,7 +21,10 @@ DIR="docs/atlas/diagrams"
 WANT_PNG=0
 SCALE=2
 BG="#040714"
-MMDC_VERSION="@mermaid-js/mermaid-cli@11.12.0"
+# mermaid-cli is pinned to @mermaid-js/mermaid-cli@11.12.0, and the pin is written out
+# on each npx line below rather than held in a variable. The plugin directory blocks an
+# unpinned npx launcher, and a check that reads the line as text cannot see a version
+# held in a shell variable. Change both lines together.
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -81,7 +84,8 @@ for src in "${sources[@]}"; do
     continue
   fi
 
-  if npx -y "$MMDC_VERSION" -i "$src" -o "$base.svg" -b transparent >"$base.log" 2>&1; then
+  if npx -y @mermaid-js/mermaid-cli@11.12.0 -i "$src" -o "$base.svg" -b transparent \
+      >"$base.log" 2>&1; then
     green "  $base.svg"
     rendered=$((rendered + 1))
     rm -f "$base.log"
@@ -98,7 +102,7 @@ for src in "${sources[@]}"; do
     # Flattened onto the plate colour rather than left transparent: these land in
     # slides and posts, and both composite an alpha PNG onto white, which turns
     # light text on a dark diagram into light text on white.
-    if npx -y "$MMDC_VERSION" -i "$src" -o "$base.png" -s "$SCALE" -b "$BG" \
+    if npx -y @mermaid-js/mermaid-cli@11.12.0 -i "$src" -o "$base.png" -s "$SCALE" -b "$BG" \
         >"$base.log" 2>&1; then
       green "  $base.png (${SCALE}x on $BG)"
       rm -f "$base.log"
