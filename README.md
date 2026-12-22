@@ -116,6 +116,7 @@ flowchart LR
     q11("first push of this repo") --> n11_0["/secret-safe-reporting"] --> n11_1["/closeout"]
     q12("teach someone else this") --> n12_0["/groundwork"] --> n12_1["/penname"] --> n12_2["/quizmaster"]
     q13("a game that also prints") --> n13_0["/tabletop"] --> n13_1["/task"]
+    q23("will a newcomer get this page") --> n23_0["/first-use"] --> n23_1["/task"]
     q14("a UI needs company logos") --> n14_0["/brandmark"]
     q14b("a site needs its own mark") --> n14b_0["/sigil"]
     q14c("a project needs a codename") --> n14c_0["/callsign"]
@@ -134,11 +135,11 @@ flowchart LR
     classDef after fill:#2da44e22,stroke:#2da44e,stroke-width:1px
     classDef craft fill:#bf870022,stroke:#bf8700,stroke-width:1px
     classDef ask fill:#8b949e11,stroke:#8b949e,stroke-dasharray:3 3
-    class q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18,q19,q20,q21,q22 ask
+    class q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18,q19,q20,q21,q22,q23 ask
     class n1_0,n2_0,n3_0,n4_0,n4_1,n5_0,n6_0,n6_2 before
-    class n2_1,n3_1,n4_2,n5_1,n6_1,n7_0,n7_1,n8_0,n9_0,n11_0,n13_1,n16_0,n17_0,n21_0,n22_0 during
+    class n2_1,n3_1,n4_2,n5_1,n6_1,n7_0,n7_1,n8_0,n9_0,n11_0,n13_1,n16_0,n17_0,n21_0,n22_0,n23_1 during
     class n2_2,n3_2,n5_2,n8_1,n9_1,n10_0,n10_1,n11_1,n21_1 after
-    class n8_2,n12_0,n12_1,n12_2,n13_0,n14_0,n15_0,n18_0,n18_1,n20_0 craft
+    class n8_2,n12_0,n12_1,n12_2,n13_0,n14_0,n15_0,n18_0,n18_1,n20_0,n23_0 craft
 ```
 
 **Start at [`/forge`](docs/skills/forge.md)** when the diagram is not enough. It is the router,
@@ -184,6 +185,7 @@ sound like each other.
 |---|---|---|
 | **[`penname`](docs/skills/penname.md)** | Prose must sound like the author, not a model | A draft in persona, linted against its ban/cap rules |
 | **[`voicecheck`](docs/skills/voicecheck.md)** | Copy needs auditing, aligning, or de-AI-ing | A `file:line` report, or the rewrite |
+| **[`first-use`](docs/skills/first-use.md)** | A page is about to meet people who have never seen it | Findings ranked by harm, with the words on screen |
 | **[`groundwork`](docs/skills/groundwork.md)** | A tutorial is about to promise steps | A dated requirements doc, every claim labeled |
 | **[`quizmaster`](docs/skills/quizmaster.md)** | Source material should become a runnable exam | Proctor-format JSON, coverage-mapped and validated |
 | **[`mascot-forge`](docs/skills/mascot-forge.md)** | A character to generate, cut out, and rig | Aligned frames plus a CSS/physics rig |
@@ -211,7 +213,7 @@ Refresh with `/plugin update neorgon-forge`.
 **With the skills CLI**: for one skill, or for an agent other than Claude Code:
 
 ```bash
-npx skills add LucianoAdonis/neorgon-forge           # all thirty
+npx skills add LucianoAdonis/neorgon-forge           # all thirty-one
 npx skills add LucianoAdonis/neorgon-forge -s atlas   # just one
 npx skills add LucianoAdonis/neorgon-forge -l         # list without installing
 ```

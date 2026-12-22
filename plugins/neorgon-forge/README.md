@@ -1,6 +1,6 @@
 # neorgon-forge
 
-Thirty skills for finding your way into hard work, taking it on, then explaining it, then
+Thirty-one skills for finding your way into hard work, taking it on, then explaining it, then
 keeping the result consistent.
 
 They are arranged by **where in the work you are**, not by topic, because that is the question
@@ -60,6 +60,7 @@ each skill lives in. The plugin ships exactly what that array lists.
 |---|---|
 | `penname` | Prose must sound like the author, not a model |
 | `voicecheck` | Copy needs auditing, aligning, or de-AI-ing |
+| `first-use` | A page is about to meet people who have never seen it |
 | `groundwork` | A tutorial is about to promise steps |
 | `quizmaster` | Source material should become a runnable exam |
 | `mascot-forge` | A character to generate, cut out, and rig |
@@ -110,6 +111,11 @@ except the two directories named below. The exceptions:
 
 ### Code the scripts run that this plugin did not write
 
+- `first-use`: `first-look.mjs` opens the address you give it in Playwright's Chromium, loaded
+  from the working directory's `node_modules`, so that page's own scripts run and make their
+  usual requests. It types one made-up word into the first text field and submits nothing.
+  Screenshots go to `.forge/first-use/`, or to the directory you name. It never installs
+  Playwright.
 - `groundwork`: `docrun.sh --run` executes the bash blocks of a tutorial you point it at, with
   your shell's privileges. Without `--run` it only lists them.
 - `callsign`, `quiz-set`, `rappel-deck` and `runcible-book`: `callsign.mjs`, `validate-set.mjs`,
