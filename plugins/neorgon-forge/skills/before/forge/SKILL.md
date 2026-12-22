@@ -1,6 +1,6 @@
 ---
 name: forge
-description: Ask which forge skill fits the situation. A router over the thirty, and the flows that connect them.
+description: Ask which forge skill fits the situation. A router over the thirty-one, and the flows that connect them.
 user-invocable: true
 disable-model-invocation: true
 license: MIT
@@ -8,7 +8,7 @@ license: MIT
 
 # forge: which one of these do I want
 
-Thirty skills is more than anyone holds in their head, and the ones you reach for least are
+Thirty-one skills is more than anyone holds in their head, and the ones you reach for least are
 the ones you most need reminding of. Ask instead.
 
 They sit in four buckets by **where in the work you are**, not by topic.
@@ -88,6 +88,8 @@ These run on their own schedule and belong to no flow.
 
 - **`/voicecheck`** audits copy that already exists: `file:line`, against the project's
   `VOICE.md`, or across projects, because voice drift is invisible from inside one repo.
+- **`/first-use`** opens a page as a newcomer would, slowly, offline and on a phone, and reports
+  whatever looks like an answer before there is one.
 - **`/penname`** drafts new prose that has to sound like the author, English or Spanish, under a
   persona whose register rules are checkable rather than adjectival, with a ledger of the
   corrections the author actually accepted.
@@ -150,6 +152,7 @@ The overlaps, resolved. This table is the reason to open this skill rather than 
 | `rappel-deck` | It is a graded test rather than a study aid: `/quizmaster`. It is a short round with a reason shown on a miss rather than a schedule: `/quiz-set`. The chapters around the deck are the ask: `/runcible-book` |
 | `quiz-set` | The material should be scheduled over weeks rather than drilled in a round: `/rappel-deck`. It is graded once, as a test: `/quizmaster`. The corpus behind it already has a generator: that is a selection row, not a skill |
 | `voicecheck` | The copy does not exist yet: `/penname` writes, `voicecheck` audits |
+| `first-use` | The page is clear and only looks plain: that is a design review. Only the words are wrong: `/voicecheck` |
 | `groundwork` | The tutorial is written and the question is how it reads: `/voicecheck` |
 | `wizard` | You could do the step yourself: then do it |
 | `handoff` | The context is fine and the work is not moving: keep going, or compact |
